@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Food.FoodRecipeActivity">
+
+    <FrameLayout
+        android:id="@+id/frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+    </FrameLayout>
+
+    <!--상단 카테고리 뷰-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!--카테고리명-->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="   남은 재료 활용법"
+                android:textColor="@color/colorPrimaryText"
+                android:textSize="28dp"
+                android:textStyle="bold" />
+
+            <!--카테고리 아이콘-->
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_weight="1"
+                android:paddingLeft="5dp"
+                android:src="@drawable/food_icon" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:paddingHorizontal="20dp"
+        android:layout_alignParentBottom="true">
+
+        <!--'요리 정보' 버튼-->
+        <Button
+            android:id="@+id/btn_foodrecipemain"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:backgroundTint="@color/button_background_color"
+            android:textColor="@color/button_text_color"
+            android:textSize="20sp"
+            android:text="요리 정보"
+            />
+
+        <!--'레시피' 버튼-->
+        <Button
+            android:id="@+id/btn_foodrecipedetail"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:backgroundTint="@color/button_background_color"
+            android:textColor="@color/button_text_color"
+            android:textSize="20sp"
+            android:text="  레시피  "
+            />
+    </LinearLayout>
+
+    <!--홈 버튼-->
+    <ImageButton
+        android:id="@+id/btn_FoodrecipeToMain"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:backgroundTint="@color/colorPrimary"
+        android:contentDescription="홈 버튼"
+        app:srcCompat="@drawable/ic_baseline_home_24"
+        />
+</RelativeLayout>

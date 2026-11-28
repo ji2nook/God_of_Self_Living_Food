@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Food.FoodLeftoverActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--상단 카테고리 뷰-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimary"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <!--카테고리명-->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="  남은 재료 활용법"
+                    android:textColor="@color/colorPrimaryText"
+                    android:textSize="28dp"
+                    android:textStyle="bold" />
+
+                <!--카테고리 아이콘-->
+                <ImageView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                    android:paddingLeft="5dp"
+                    android:src="@drawable/food_icon" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--검색창-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="10dp">
+
+            <!--검색어 입력창-->
+            <EditText
+                android:id="@+id/et_searchfoodleft"
+                android:layout_width="260dp"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/colorPrimaryBright"
+                android:hint="사용하고 싶은 재료명을 입력해 주세요"
+                android:minHeight="48dp"
+                android:minLines="1"
+                android:privateImeOptions="defaultInputmode=korean"
+                android:textColorHighlight="@color/colorPrimaryMoreBright"
+                android:textCursorDrawable="@drawable/cursor_drawable"
+                android:textSelectHandle="@drawable/select_handler"
+                android:textSelectHandleLeft="@drawable/select_handler_left"
+                android:textSelectHandleRight="@drawable/select_handler_right"
+                android:textSize="15sp" />
+
+            <!--검색 버튼-->
+            <ImageButton
+                android:id="@+id/btn_searchfoodleft"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_vertical"
+                android:backgroundTint="@color/colorPrimaryBright"
+                app:srcCompat="@drawable/search_icon" />
+        </LinearLayout>
+
+        <!--안내 문구-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="음식을 누르면 상세 레시피 페이지로 이동합니다."
+                android:textColor="@color/black"
+                android:textSize="15dp"
+                />
+        </LinearLayout>
+
+        <!--음식 리스트-->
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/srl_foodleftoverList"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_foodleftover"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:paddingBottom="10dp"
+                android:scrollbarFadeDuration="0"
+                android:scrollbarSize="5dp"
+                android:scrollbarThumbVertical="@android:color/darker_gray"
+                android:scrollbars="vertical">
+            </androidx.recyclerview.widget.RecyclerView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <!--홈 버튼-->
+    <ImageButton
+        android:id="@+id/btn_FoodleftoverToMain"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:backgroundTint="@color/colorPrimary"
+        android:contentDescription="홈 버튼"
+        app:srcCompat="@drawable/ic_baseline_home_24"
+        />
+</RelativeLayout>

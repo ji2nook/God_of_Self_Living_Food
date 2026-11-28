@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".Food.FoodTodayActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--상단 카테고리 뷰-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimary"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!--카테고리명-->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="   오늘의 추천"
+                    android:textColor="@color/colorPrimaryText"
+                    android:textSize="30dp"
+                    android:textStyle="bold" />
+
+                <!--카테고리 아이콘-->
+                <ImageView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                    android:paddingLeft="5dp"
+                    android:src="@drawable/food_icon"
+                    />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--옵션 선택창-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="30dp"
+            android:background="@drawable/underbar">
+
+            <!--안내 문구-->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="원하는 옵션을 선택하세요!"
+                android:textColor="@color/black"
+                />
+
+            <!--옵션 선택 체크박스 (5개)-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <CheckBox
+                    android:id="@+id/chk_kor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:buttonTint="@color/colorSubYellow"
+                    android:checked="true"
+                    android:textColor="@color/black"
+                    android:text="한식" />
+
+                <CheckBox
+                    android:id="@+id/chk_eng"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:buttonTint="@color/colorSubYellow"
+                    android:checked="true"
+                    android:textColor="@color/black"
+                    android:text="양식" />
+
+                <CheckBox
+                    android:id="@+id/chk_chn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:buttonTint="@color/colorSubYellow"
+                    android:checked="true"
+                    android:textColor="@color/black"
+                    android:text="중식" />
+
+                <CheckBox
+                    android:id="@+id/chk_jpn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:buttonTint="@color/colorSubYellow"
+                    android:checked="true"
+                    android:textColor="@color/black"
+                    android:text="일식" />
+
+                <CheckBox
+                    android:id="@+id/chk_asia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:buttonTint="@color/colorSubYellow"
+                    android:checked="true"
+                    android:textColor="@color/black"
+                    android:text="아시안" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--결과 출력부-->
+        <LinearLayout
+            android:id="@+id/layout_foodtodayresult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="30dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_menuimage"
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingRight="30dp"
+                    android:textColor="@color/black"
+                    android:textSize="15sp"
+                    android:text="오늘은"
+                    />
+                <TextView
+                    android:id="@+id/tv_menuname"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/black"
+                    android:textSize="35sp"
+                    android:textStyle="bold"
+                    android:text="음식 이름"
+                    />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="30dp"
+                    android:textColor="@color/black"
+                    android:textSize="15sp"
+                    android:text="어때요?"
+                    />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--추첨 버튼-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="20dp">
+            <Button
+                android:id="@+id/btn_foodtodayresult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:backgroundTint="@color/colorPrimary"
+                android:textColor="@color/white"
+                android:text="추천해줘!"
+                />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!--홈 버튼-->
+    <ImageButton
+        android:id="@+id/btn_FoodtodayToMain"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:backgroundTint="@color/colorPrimary"
+        android:contentDescription="홈 버튼"
+        app:srcCompat="@drawable/ic_baseline_home_24"
+        />
+
+    <!--배너 광고 (adUnitId는 플레이스토어 등록 직전에 배포용 아이디로 변경 필요)-->
+    <com.google.android.gms.ads.AdView
+        xmlns:ads="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/adViewFoodToday"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        ads:adSize="BANNER"
+        ads:adUnitId="ca-app-pub-5343181838612038/4442346656"
+        android:layout_alignParentBottom="true">
+    </com.google.android.gms.ads.AdView>
+</RelativeLayout>
