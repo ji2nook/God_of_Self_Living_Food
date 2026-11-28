@@ -171,4 +171,5 @@ class TextAsyncTask extends AsyncTask<String, Integer, List> {
 
 ## 📱 배포 이력
 
-2022년 Google Play Store에 정식 출시했으나, 이후 개발자 계정이 만료되어 현재는 스토어에서 내려간 상태입니다.
+- 2022년 Google Play Store에 정식 출시했습니다. 개발자 계정 등록과 스토어 출시 단계를 직접 진행했습니다.
+- 이후 운영을 중단하면서 개발자 계정이 장기간 미사용으로 해지되어(2024.03), 현재는 스토어에서 내려간 상태입니다.
