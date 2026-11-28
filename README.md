@@ -170,7 +170,7 @@ class TextAsyncTask extends AsyncTask<String, Integer, List> {
 
 **원인**
 - Adapter 메시지는 API 응답을 파싱하기 전에 RecyclerView가 먼저 화면을 생성하면서 나오는 것으로, 그 자체는 문제가 되지 않았습니다.
-- 실제 원인은 `AsyncccTask` 사용 방식이었습니다. 처음에는 API 호출/파싱과 결과를 리스트에 반영하는 코드를 `AsyncTask` 안에 넣자 파싱이 끝나기 전에 리스트 반영 코드가 실행되며 오류가 발생했습니다.
+- 실제 원인은 `AsyncTask` 사용 방식이었습니다. 처음에는 API 호출/파싱과 결과를 리스트에 반영하는 코드를 `AsyncTask` 안에 넣자 파싱이 끝나기 전에 리스트 반영 코드가 실행되며 오류가 발생했습니다.
 
 **해결**
 시간이 걸리는 API 호출/파싱은 `doInBackground()`에서, 그 결과를 받아 RecyclerView에 반영하는 작업은 `onPostExecute()`에서 실행하도록 나누어, 데이터가 준비된 뒤에만 화면이 갱신되도록 했습니다.
