@@ -1,4 +1,4 @@
-﻿# 자취의 신 (God of Self Living) — Food 모듈
+# 자취의 신 (God of Self Living) — Food 모듈
 
 1인 가구의 자취 생활에 도움을 주는 복합 Android 애플리케이션 '자취의 신'의 팀 프로젝트 발췌본 - 본인 담당 Food 모듈 재구성
 
@@ -33,7 +33,7 @@
 - **과목**: 오픈소스 SW 및 실습
 - **기간**: 2022.05.05 ~ 2022.06.21
 - **팀 인원**: 5인
-- **담당**: Food 카테고리 전체 (화면 4개, 공공 API 연동), UI 전반
+- **담당**: Food 카테고리 전체 (화면 4개, 공공 API 연동), UI 구성
 
 ---
 
@@ -158,6 +158,25 @@ class TextAsyncTask extends AsyncTask<String, Integer, List> {
 - Glide (이미지 로딩)
 
 ---
+
+## 🔧 트러블슈팅
+
+<details>
+<summary><b>API로 받아온 레시피가 RecyclerView에 표시되지 않던 문제</b></summary><br>
+
+**문제**
+'남은 재료 활용법' 화면에서 공공 API를 호출해도 레시피 리스트에 아무것도 표시되지 않았습니다. 디버깅 중에는 RecyclerView에 Adapter가 연결되지 않았다는 메시지가 계속 출력되었습니다.
+
+**원인**
+- Adapter 메시지는 API 응답을 파싱하기 전에 RecyclerView가 먼저 화면을 생성하면서 나오는 것으로, 그 자체는 문제가 되지 않았습니다.
+- 실제 원인은 `AsyncccTask` 사용 방식이었습니다. 처음에는 API 호출/파싱과 결과를 리스트에 반영하는 코드를 `AsyncTask` 안에 넣자 파싱이 끝나기 전에 리스트 반영 코드가 실행되며 오류가 발생했습니다.
+
+**해결**
+시간이 걸리는 API 호출/파싱은 `doInBackground()`에서, 그 결과를 받아 RecyclerView에 반영하는 작업은 `onPostExecute()`에서 실행하도록 나누어, 데이터가 준비된 뒤에만 화면이 갱신되도록 했습니다.
+
+**결과**
+레시피 리스트가 정상적으로 표시되었습니다. API로 조리 단계를 불러오는 레시피 상세 화면(`FoodRecipeActivity`)도 같은 구조로 구현했습니다.
+</details>
 
 
 ## ⚠️ 알려진 이슈 및 회고
